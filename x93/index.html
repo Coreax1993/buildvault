@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>X93 Vault — 9800X3D · RTX 5080 Live Price Tracker</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .glass { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.35); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148,163,184,0.55); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-sm shrink-0">
+          <i data-lucide="cpu" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <h1 class="font-bold text-base sm:text-lg tracking-tight truncate">X93 Vault</h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300">9800X3D · RTX 5080</span>
+          </div>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Live Price & Trend Tracker · Auto-Synced via x93/prices.json</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="exportJsonBtn" title="Export JSON backup" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i><span class="hidden md:inline">JSON</span>
+        </button>
+        <label title="Import JSON backup" class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i><span class="hidden md:inline">Import</span>
+          <input id="importJsonInput" type="file" accept=".json" class="hidden" />
+        </label>
+        <button id="exportCsvBtn" title="Export Price History CSV" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="table" class="w-3.5 h-3.5"></i><span class="hidden md:inline">CSV</span>
+        </button>
+        <button id="resetBtn" title="Reset to Dec 22, 2026 baseline" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium border border-rose-200 dark:border-rose-900/50 text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+        </button>
+        <button id="themeToggle" title="Toggle light/dark theme" class="p-2 rounded-lg border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex gap-1 overflow-x-auto pb-0 border-t border-slate-100 dark:border-slate-900">
+      <button data-tab="overview" class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 transition whitespace-nowrap flex items-center gap-1.5">
+        <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Build Overview
+      </button>
+      <button data-tab="pricing" class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 transition whitespace-nowrap flex items-center gap-1.5">
+        <i data-lucide="trending-up" class="w-4 h-4"></i> Pricing & Trends
+      </button>
+      <button data-tab="peripherals" class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 transition whitespace-nowrap flex items-center gap-1.5">
+        <i data-lucide="monitor" class="w-4 h-4"></i> Peripherals & Monitor
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+    <div id="viewContainer"></div>
+  </main>
+
+  <!-- Modal -->
+  <div id="modalBackdrop" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="modalPanel" class="w-full max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"></div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastWrap" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    const STORAGE_KEY = 'rigvault_single_build_x93_v1';
+    const SNAP_DATE = '2026-12-22';
+    const TODAY = new Date().toISOString().slice(0, 10);
+
+    const INITIAL_PARTS = [
+  {
+    "id": "cpu",
+    "group": "tower",
+    "category": "CPU",
+    "icon": "cpu",
+    "autoFetch": true,
+    "model": "AMD Ryzen 7 9800X3D",
+    "spec": "8-Core / 16-Thread, AM5, 3D V-Cache",
+    "searchQuery": "AMD Ryzen 7 9800X3D processor",
+    "verification": "confirmed",
+    "compatNote": "Socket AM5 \u2014 natively supported on MSI MAG X870E TOMAHAWK WIFI.",
+    "retailPrice": 429.0,
+    "usedPrice": 323.0,
+    "source": "Best Buy / Newegg / eBay",
+    "condition": "New retail / Used eBay",
+    "note": "Best Buy $429 (reg $479); Newegg $399 w/ code AMDF27 (was $484.49); eBay used $323 (+$12.46 ship) to $349 (+$5 ship)."
+  },
+  {
+    "id": "gpu",
+    "group": "tower",
+    "category": "Graphics Card",
+    "icon": "monitor-play",
+    "autoFetch": true,
+    "model": "PNY GeForce RTX 5080 16GB GDDR7 OC Triple Fan",
+    "spec": "16GB GDDR7, VCG508016TFXPB1-O",
+    "searchQuery": "PNY GeForce RTX 5080 16GB GDDR7 OC VCG508016TFXPB1-O",
+    "verification": "confirmed",
+    "compatNote": "PCIe 5.0 \u00d716 GPU paired with 1000W ATX 3.1 PSU.",
+    "retailPrice": 1999.0,
+    "usedPrice": 1780.0,
+    "source": "Walmart / Best Buy / eBay",
+    "condition": "New major retail / Used eBay",
+    "note": "Walmart $1,999.00 (OC Non-RGB), Best Buy $2,349.99 (sku/6616903), SuperWarehouse $1,831.26. eBay used $1,780.00 (+$18.79 ship); refurb $1,779.99."
+  },
+  {
+    "id": "mb",
+    "group": "tower",
+    "category": "Motherboard",
+    "icon": "circuit-board",
+    "autoFetch": true,
+    "model": "MSI MAG X870E TOMAHAWK WIFI",
+    "spec": "ATX, AM5, DDR5, Wi-Fi 7, 5GbE \u00b7 BIOS 2.AC7 (2026-11-27)",
+    "searchQuery": "MSI MAG X870E TOMAHAWK WIFI motherboard",
+    "verification": "confirmed",
+    "compatNote": "Realtek RTL8126 5GbE; Qualcomm FastConnect 7800 Wi-Fi 7 HBS.",
+    "retailPrice": 279.99,
+    "usedPrice": 177.0,
+    "source": "Newegg / Best Buy / eBay",
+    "condition": "New retail / Used eBay",
+    "note": "Newegg $279.99 free ship / Best Buy $296.99 (was $329.99). eBay used $139.95\u2013$179.00 ($177.00 free ship); refurb $184.99\u2013$194.99."
+  },
+  {
+    "id": "ram",
+    "group": "tower",
+    "category": "Memory",
+    "icon": "memory-stick",
+    "autoFetch": true,
+    "model": "Corsair VENGEANCE RGB 64GB (4 \u00d7 16GB) DDR5-6000 CL36",
+    "spec": "2\u00d7 CMH32GX5M2E6000Z36 kits (qty 2 price)",
+    "searchQuery": "Corsair VENGEANCE RGB 32GB 2x16GB DDR5 6000 CL36 CMH32GX5M2E6000Z36",
+    "multiplier": 2,
+    "verification": "confirmed",
+    "compatNote": "4-DIMM DDR5 configuration (2\u00d7 dual-channel kits). Auto-fetch multiplies single 32GB kit price \u00d72.",
+    "retailPrice": 1019.98,
+    "usedPrice": 840.0,
+    "source": "Best Buy / Newegg / eBay",
+    "condition": "New retail (2\u00d7 kits) / Used sibling",
+    "note": "Best Buy $509.99/kit (comp $597.99; sku/6580806) \u00d72 = $1,019.98; Newegg equiv C36/F6000Z36 $597.99/kit (\u00d72 = $1,195.98). Used sibling $420/kit (\u00d72 = $840.00)."
+  },
+  {
+    "id": "ssd1",
+    "group": "tower",
+    "category": "Storage",
+    "icon": "hard-drive",
+    "autoFetch": true,
+    "model": "Samsung 9100 PRO 2TB M.2 PCIe 5.0 \u00d74 NVMe SSD",
+    "spec": "MZ-VAP2T0B/AM \u00b7 2TB PCIe Gen 5",
+    "searchQuery": "Samsung 9100 PRO 2TB NVMe SSD MZ-VAP2T0B",
+    "verification": "confirmed",
+    "compatNote": "Primary Gen 5 NVMe drive (SSD2 & SSD3 slots available).",
+    "retailPrice": 372.17,
+    "usedPrice": 329.0,
+    "source": "B&H / Newegg / eBay",
+    "condition": "New sale / Used eBay",
+    "note": "B&H sale $372.17 (MSRP $679.99); Best Buy & Newegg $399.99. eBay used $329.00\u2013$349.00 (+$7.21 ship)."
+  },
+  {
+    "id": "cooler",
+    "group": "tower",
+    "category": "CPU Cooler",
+    "icon": "fan",
+    "autoFetch": true,
+    "model": "Corsair NAUTILUS 360 RS ARGB",
+    "spec": "360mm AIO Liquid Cooler \u00b7 CW-9061059-WW",
+    "searchQuery": "Corsair NAUTILUS 360 RS ARGB Black AIO",
+    "verification": "confirmed",
+    "compatNote": "360mm AIO cooled by included radiator fans.",
+    "retailPrice": 129.99,
+    "usedPrice": 69.95,
+    "source": "Walmart / Pangoly / eBay",
+    "condition": "New retail / Used eBay",
+    "note": "Walmart $129.99 new (Corsair CW-9060093-WW retail equivalent; Pangoly Dec 9, 2026 $116.99); generic Black used $69.95 (+$17.15 ship)."
+  },
+  {
+    "id": "psu",
+    "group": "tower",
+    "category": "Power Supply",
+    "icon": "zap",
+    "autoFetch": true,
+    "model": "MSI MAG A1000GL PCIE5 1000W, 80 PLUS Gold",
+    "spec": "Fully Modular ATX 3.1 / PCIe 5.1, 1000W",
+    "searchQuery": "MSI MAG A1000GL PCIE5 1000W power supply",
+    "verification": "confirmed",
+    "compatNote": "Native 12V-2x6 cable for RTX 5080.",
+    "retailPrice": 134.99,
+    "usedPrice": null,
+    "source": "Best Buy / eBay",
+    "condition": "New retail / Refurb note",
+    "note": "Best Buy $134.99 ($142.99 Walmart, $149.99 Newegg Business). No private used verified; MSI factory refurb on eBay $89.99 free ship."
+  },
+  {
+    "id": "case",
+    "group": "tower",
+    "category": "Case",
+    "icon": "box",
+    "autoFetch": true,
+    "model": "Corsair FRAME 4500X Black",
+    "spec": "Panoramic Glass Mid-Tower \u00b7 CC-9011314-WW",
+    "searchQuery": "Corsair FRAME 4500X Black PC case CC-9011314-WW",
+    "verification": "confirmed",
+    "compatNote": "Houses X870E ATX board, RTX 5080 & 360mm AIO.",
+    "retailPrice": 149.99,
+    "usedPrice": null,
+    "source": "B&H / Corsair",
+    "condition": "New retail",
+    "note": "CC-9011314-WW $149.99 B&H (+$16.60 ship), $176.99 Newegg, $189.99 Corsair/Micro Center. No used listing."
+  },
+  {
+    "id": "fans",
+    "group": "tower",
+    "category": "Case Fans",
+    "icon": "wind",
+    "autoFetch": false,
+    "model": "Corsair LX120 RGB \u00d73 + RS120 ARGB \u00d71 + RS120-R ARGB \u00d76 (Black)",
+    "spec": "10\u00d7 120mm Fans Bundle (Black)",
+    "searchQuery": "",
+    "verification": "confirmed",
+    "compatNote": "Multi-pack bundle (kept manual so auto-fetch does not misprice individual singles).",
+    "retailPrice": 199.96,
+    "usedPrice": null,
+    "source": "Best Buy / B&H",
+    "condition": "New retail bundle",
+    "note": "$79.99 LX120 3pk + $15.99 RS120 + 2\u00d7$51.99 RS120-R 3pk = $199.96. No complete used set (LX120 3pk used/open-box $59.99\u2013$75.00)."
+  },
+  {
+    "id": "hub",
+    "group": "tower",
+    "category": "Fan / RGB Hub",
+    "icon": "sliders-horizontal",
+    "autoFetch": false,
+    "model": "Corsair COMMANDER DUO; Corsair iCUE LINK System Hub",
+    "spec": "ARGB & iCUE LINK Controllers",
+    "searchQuery": "",
+    "verification": "confirmed",
+    "compatNote": "iCUE LINK System Hub priced at $0.00 here \u2014 already included inside the LX120 RGB 3-pack starter kit (no double-counting).",
+    "retailPrice": 29.99,
+    "usedPrice": null,
+    "source": "Best Buy",
+    "condition": "New retail (no double-count)",
+    "note": "COMMANDER DUO $29.99 only. iCUE LINK System Hub ($52.79 standalone) is $0.00 here \u2014 already included inside LX120 RGB 3-pack starter kit."
+  },
+  {
+    "id": "monitor",
+    "group": "peripherals",
+    "category": "Monitor",
+    "icon": "monitor",
+    "autoFetch": true,
+    "model": "MSI MAG 321UPX \u2014 32\" 4K 240Hz QD-OLED",
+    "spec": "31.5\" Viewable \u00b7 3840\u00d72160 (4K UHD) \u00b7 240Hz \u00b7 0.03ms \u00b7 QD-OLED",
+    "searchQuery": "MSI MAG 321UPX QD-OLED 32 4K 240Hz monitor",
+    "verification": "confirmed",
+    "compatNote": "SKU corrected from MAG 321UPBX to MAG 321UPX.",
+    "retailPrice": 849.99,
+    "usedPrice": 599.99,
+    "source": "Walmart / eBay Starlit Partner",
+    "condition": "New retail / Refurb-Used",
+    "note": "SKU fixed to MAG 321UPX. Walmart new $849.99 (other sellers from $749.99); eBay certified refurb $599.99 free ship (pre-owned $499.59\u2013$589.00)."
+  },
+  {
+    "id": "mouse",
+    "group": "peripherals",
+    "category": "Mouse",
+    "icon": "mouse",
+    "autoFetch": true,
+    "model": "HyperX Pulsefire Haste 2 Wireless \u2014 Black",
+    "spec": "Lightweight Wireless Optical RGB \u00b7 Black",
+    "searchQuery": "HyperX Pulsefire Haste 2 Wireless Gaming Mouse Black",
+    "verification": "confirmed",
+    "compatNote": "Matches Sheet2 Black wireless edition.",
+    "retailPrice": 89.99,
+    "usedPrice": 50.99,
+    "source": "HyperX / eBay",
+    "condition": "New direct / Used eBay",
+    "note": "HyperX direct $89.99; eBay used $50.99 free ship."
+  },
+  {
+    "id": "keyboard",
+    "group": "peripherals",
+    "category": "Keyboard",
+    "icon": "keyboard",
+    "autoFetch": true,
+    "model": "Glorious GMMK 2 Prebuilt 96% Full Size Wired Mechanical Linear Switch Gaming Keyboard \u2014 Black",
+    "spec": "96% Full Size \u00b7 Wired \u00b7 Hotswappable \u00b7 Linear Switches \u00b7 Black",
+    "searchQuery": "Glorious GMMK 2 Prebuilt 96 Full Size Wired Mechanical Keyboard Black",
+    "verification": "confirmed",
+    "compatNote": "Exact Best Buy product title confirmed.",
+    "retailPrice": 49.99,
+    "usedPrice": 28.95,
+    "source": "Best Buy / eBay",
+    "condition": "New sale / Used eBay",
+    "note": "Best Buy sale $49.99 (was $119.99); eBay used $28.95\u2013$37.50."
+  }
+];
+
+    function createInitialState() {
+      const baseTs = new Date(SNAP_DATE + 'T14:55:00Z').getTime();
+      return {
+        version: 1,
+        buildName: 'X93 — Ryzen 7 9800X3D · RTX 5080',
+        buildStatus: 'Owned / Live Tracking',
+        notes: 'Standalone X93 tracker with MSI MAG 321UPX, HyperX Pulsefire Haste 2 Wireless (Black), and Glorious GMMK 2 96% (Black). Baseline Dec 22, 2026.',
+        parts: INITIAL_PARTS.map((p, idx) => ({
+          id: p.id,
+          group: p.group,
+          category: p.category,
+          icon: p.icon,
+          model: p.model,
+          spec: p.spec,
+          verification: p.verification,
+          compatNote: p.compatNote,
+          usedPrice: p.usedPrice,
+          retailPrice: p.retailPrice,
+          priceHistory: [{
+            id: `ph-seed-${p.id}`,
+            date: SNAP_DATE,
+            usedPrice: p.usedPrice,
+            retailPrice: p.retailPrice,
+            source: p.source,
+            condition: p.condition,
+            note: p.note,
+            timestamp: baseTs + idx
+          }]
+        }))
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.parts) && parsed.parts.length) return parsed;
+        }
+      } catch (e) {}
+      return createInitialState();
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    let state = loadState();
+    let currentTab = 'overview';
+    let selectedPartId = 'gpu';
+    let groupFilter = 'all';
+    let searchQuery = '';
+    let chartCumulative = null;
+    let chartBreakdown = null;
+    let chartPartTrend = null;
+
+    function fmtMoney(v) {
+      if (v === null || v === undefined || isNaN(v)) return '—';
+      return '$' + Number(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function showToast(msg, type = 'info') {
+      const wrap = document.getElementById('toastWrap');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
+      };
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-medium shadow-lg transition-all ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2600);
+    }
+
+    function syncPartPrices(part) {
+      const hist = [...(part.priceHistory || [])].sort((a, b) => a.date.localeCompare(b.date) || (a.timestamp || 0) - (b.timestamp || 0));
+      let lu = null, lr = null;
+      for (const h of hist) {
+        if (h.usedPrice !== null && h.usedPrice !== undefined && !isNaN(h.usedPrice)) lu = Number(h.usedPrice);
+        if (h.retailPrice !== null && h.retailPrice !== undefined && !isNaN(h.retailPrice)) lr = Number(h.retailPrice);
+      }
+      part.usedPrice = lu;
+      part.retailPrice = lr;
+    }
+
+    function computeTotals(group = 'all') {
+      const list = group === 'all' ? state.parts : state.parts.filter(p => p.group === group);
+      let retail = 0, used = 0, fallbackUsed = 0, countR = 0, countU = 0, snapshots = 0;
+      for (const p of list) {
+        if (p.retailPrice !== null && !isNaN(p.retailPrice)) { retail += Number(p.retailPrice); countR++; }
+        if (p.usedPrice !== null && !isNaN(p.usedPrice)) { used += Number(p.usedPrice); countU++; }
+        if (p.usedPrice !== null && !isNaN(p.usedPrice)) fallbackUsed += Number(p.usedPrice);
+        else if (p.retailPrice !== null && !isNaN(p.retailPrice)) fallbackUsed += Number(p.retailPrice);
+        snapshots += (p.priceHistory || []).length;
+      }
+      return { retail, used, fallbackUsed, countR, countU, total: list.length, snapshots };
+    }
+
+    function getDelta(part, field) {
+      const hist = (part.priceHistory || []).filter(h => h[field] !== null && h[field] !== undefined && !isNaN(h[field]))
+        .sort((a, b) => a.date.localeCompare(b.date) || (a.timestamp || 0) - (b.timestamp || 0));
+      if (hist.length < 2) return null;
+      const first = Number(hist[0][field]);
+      const last = Number(hist[hist.length - 1][field]);
+      return { diff: last - first, pct: first ? ((last - first) / first) * 100 : 0 };
+    }
+
+    function renderSparkline(part, field = 'retailPrice') {
+      const pts = (part.priceHistory || []).filter(h => h[field] !== null && h[field] !== undefined && !isNaN(h[field]))
+        .sort((a, b) => a.date.localeCompare(b.date) || (a.timestamp || 0) - (b.timestamp || 0))
+        .map(h => Number(h[field]));
+      if (pts.length < 2) return '';
+      const min = Math.min(...pts), max = Math.max(...pts);
+      const span = max - min || 1;
+      const w = 64, h = 20;
+      const coords = pts.map((v, i) => `${((i / (pts.length - 1)) * w).toFixed(1)},${(h - 2 - ((v - min) / span) * (h - 4)).toFixed(1)}`).join(' ');
+      const color = pts[pts.length - 1] > pts[0] ? '#f43f5e' : pts[pts.length - 1] < pts[0] ? '#10b981' : '#64748b';
+      return `<svg width="${w}" height="${h}" class="inline-block align-middle"><polyline fill="none" stroke="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${coords}"/></svg>`;
+    }
+
+    function badgeHtml(verification) {
+      const map = {
+        confirmed: ['Confirmed', 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'],
+        unconfirmed: ['Unconfirmed', 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300'],
+        tbd: ['TBD', 'bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200']
+      };
+      const [label, cls] = map[verification] || map.confirmed;
+      return `<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold ${cls}">${label}</span>`;
+    }
+
+    function updateTabs() {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === currentTab;
+        btn.className = `tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 transition whitespace-nowrap flex items-center gap-1.5 ${
+          active
+            ? 'border-blue-600 text-blue-600 dark:border-blue-400 dark:text-blue-400'
+            : 'border-transparent text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-slate-200'
+        }`;
+      });
+    }
+
+    function renderOverview() {
+      const tower = computeTotals('tower');
+      const periph = computeTotals('peripherals');
+      const all = computeTotals('all');
+      const filtered = state.parts.filter(p => {
+        if (groupFilter !== 'all' && p.group !== groupFilter) return false;
+        if (searchQuery) {
+          const q = searchQuery.toLowerCase();
+          return p.model.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.spec || '').toLowerCase().includes(q);
+        }
+        return true;
+      });
+
+      const el = document.getElementById('viewContainer');
+      el.innerHTML = `
+        <!-- Hero Build Summary -->
+        <section class="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 text-white p-5 sm:p-6 shadow-lg border border-slate-800">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">${escapeHtml(state.buildStatus)}</span>
+                <span class="text-xs text-slate-400">Updated ${SNAP_DATE}</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold tracking-tight">${escapeHtml(state.buildName)}</h2>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl">${escapeHtml(state.notes)}</p>
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button onclick="openBuildMetaModal()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 hover:bg-white/20 border border-white/15 transition flex items-center gap-1.5">
+                <i data-lucide="edit-3" class="w-3.5 h-3.5"></i> Edit Build Info
+              </button>
+              <button onclick="switchTab('pricing')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-500 transition flex items-center gap-1.5">
+                <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> View Trends
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- KPI Cards -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400"><span>Tower Retail Total</span><i data-lucide="cpu" class="w-4 h-4 text-blue-500"></i></div>
+            <div class="text-xl sm:text-2xl font-bold tabular-nums mt-1.5">${fmtMoney(tower.retail)}</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${tower.countR}/${tower.total} parts priced new</div>
+          </div>
+          <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400"><span>Complete Setup (Retail)</span><i data-lucide="layers" class="w-4 h-4 text-indigo-500"></i></div>
+            <div class="text-xl sm:text-2xl font-bold tabular-nums mt-1.5 text-blue-600 dark:text-blue-400">${fmtMoney(all.retail)}</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Tower + 3 peripherals (${all.countR}/${all.total})</div>
+          </div>
+          <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400"><span>Used / Best-Available</span><i data-lucide="tag" class="w-4 h-4 text-emerald-500"></i></div>
+            <div class="text-xl sm:text-2xl font-bold tabular-nums mt-1.5 text-emerald-600 dark:text-emerald-400">${fmtMoney(all.fallbackUsed)}</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">${all.countU} used listings · fallback to new</div>
+          </div>
+          <div class="rounded-2xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400"><span>Price Snapshots</span><i data-lucide="history" class="w-4 h-4 text-amber-500"></i></div>
+            <div class="text-xl sm:text-2xl font-bold tabular-nums mt-1.5">${all.snapshots}</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">Peripherals subtotal: ${fmtMoney(periph.retail)}</div>
+          </div>
+        </section>
+
+        <!-- Component Inventory Table -->
+        <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-semibold text-base">Component & Peripheral Inventory</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Every price change appends a dated snapshot so trends stay intact.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex rounded-lg border border-slate-200 dark:border-slate-700 p-0.5 text-xs">
+                ${['all', 'tower', 'peripherals'].map(g => `
+                  <button onclick="groupFilter='${g}'; renderOverview();" class="px-2.5 py-1 rounded-md font-medium capitalize transition ${groupFilter===g ? 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900' : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'}">${g}</button>
+                `).join('')}
+              </div>
+              <input id="invSearch" type="text" value="${escapeHtml(searchQuery)}" oninput="searchQuery=this.value; renderOverview();" placeholder="Filter parts..." class="px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500 w-40" />
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm">
+              <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-wider">
+                <tr>
+                  <th class="py-3 px-4 text-left">Category</th>
+                  <th class="py-3 px-4 text-left">Component / Spec</th>
+                  <th class="py-3 px-3 text-center">Status</th>
+                  <th class="py-3 px-3 text-right">Retail ($)</th>
+                  <th class="py-3 px-3 text-right">Used ($)</th>
+                  <th class="py-3 px-3 text-center">Trend</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80">
+                ${filtered.map(p => {
+                  const rDelta = getDelta(p, 'retailPrice');
+                  const spark = renderSparkline(p, 'retailPrice');
+                  const deltaBadge = rDelta ? `<span class="text-[10px] font-semibold ${rDelta.diff > 0 ? 'text-rose-500' : rDelta.diff < 0 ? 'text-emerald-500' : 'text-slate-400'}">${rDelta.diff >= 0 ? '+' : ''}${fmtMoney(rDelta.diff)}</span>` : `<span class="text-[10px] text-slate-400">${(p.priceHistory||[]).length} pt</span>`;
+                  return `
+                    <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition">
+                      <td class="py-3 px-4 whitespace-nowrap">
+                        <div class="flex items-center gap-2">
+                          <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 shrink-0"><i data-lucide="${p.icon}" class="w-3.5 h-3.5"></i></span>
+                          <div>
+                            <div class="font-semibold text-xs">${escapeHtml(p.category)}</div>
+                            <div class="text-[10px] text-slate-400 capitalize">${p.group}</div>
+                          </div>
+                        </div>
+                      </td>
+                      <td class="py-3 px-4 max-w-md">
+                        <div class="font-medium text-slate-900 dark:text-slate-100">${escapeHtml(p.model)}</div>
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(p.spec)}</div>
+                        ${p.compatNote ? `<div class="text-[10px] text-blue-600 dark:text-blue-400 mt-1">${escapeHtml(p.compatNote)}</div>` : ''}
+                      </td>
+                      <td class="py-3 px-3 text-center whitespace-nowrap">${badgeHtml(p.verification)}</td>
+                      <td class="py-3 px-3 text-right tabular-nums font-semibold whitespace-nowrap">${fmtMoney(p.retailPrice)}</td>
+                      <td class="py-3 px-3 text-right tabular-nums text-emerald-600 dark:text-emerald-400 font-medium whitespace-nowrap">${fmtMoney(p.usedPrice)}</td>
+                      <td class="py-3 px-3 text-center whitespace-nowrap"><div class="flex flex-col items-center gap-0.5">${spark}${deltaBadge}</div></td>
+                      <td class="py-3 px-4 text-right whitespace-nowrap">
+                        <div class="inline-flex items-center gap-1">
+                          <button onclick="openPriceModal('${p.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold bg-blue-600 hover:bg-blue-500 text-white transition">Log Price</button>
+                          <button onclick="openEditPartModal('${p.id}')" title="Edit part details" class="p-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                        </div>
+                      </td>
+                    </tr>`;
+                }).join('')}
+              </tbody>
+              <tfoot class="bg-slate-50 dark:bg-slate-800/70 font-bold text-xs sm:text-sm border-t border-slate-200 dark:border-slate-700">
+                <tr>
+                  <td colspan="3" class="py-3 px-4 text-right">Totals (${groupFilter === 'all' ? 'Complete Setup' : groupFilter.toUpperCase()})</td>
+                  <td class="py-3 px-3 text-right tabular-nums">${fmtMoney(computeTotals(groupFilter).retail)}</td>
+                  <td class="py-3 px-3 text-right tabular-nums text-emerald-600 dark:text-emerald-400">${fmtMoney(computeTotals(groupFilter).used)}</td>
+                  <td colspan="2" class="py-3 px-4 text-right text-[11px] font-normal text-slate-500">Used/New Fallback: <strong class="text-slate-900 dark:text-white">${fmtMoney(computeTotals(groupFilter).fallbackUsed)}</strong></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </section>
+      `;
+      lucide.createIcons();
+    }
+
+    function renderPricing() {
+      const allLogs = [];
+      for (const p of state.parts) {
+        for (const h of (p.priceHistory || [])) {
+          allLogs.push({ ...h, partId: p.id, category: p.category, model: p.model });
+        }
+      }
+      allLogs.sort((a, b) => b.date.localeCompare(a.date) || (b.timestamp || 0) - (a.timestamp || 0));
+
+      const selPart = state.parts.find(p => p.id === selectedPartId) || state.parts[0];
+
+      document.getElementById('viewContainer').innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+            <h3 class="font-semibold text-sm sm:text-base">Cumulative Build Price Over Time</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-4">Tracks Retail vs. Used/Fallback total across every logged snapshot date.</p>
+            <div class="h-64"><canvas id="cumulativeCanvas"></canvas></div>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+            <h3 class="font-semibold text-sm sm:text-base">Cost Breakdown by Component (Retail)</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-4">Share of total setup cost across all 11 tracked items.</p>
+            <div class="h-64"><canvas id="breakdownCanvas"></canvas></div>
+          </div>
+        </div>
+
+        <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="font-semibold text-sm sm:text-base">Individual Part Trend</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Select any component to inspect its retail vs. used price history.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select onchange="selectedPartId=this.value; renderPricing();" class="px-3 py-1.5 rounded-lg text-xs border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                ${state.parts.map(p => `<option value="${p.id}" ${p.id===selPart.id ? 'selected' : ''}>${escapeHtml(p.category)} — ${escapeHtml(p.model)}</option>`).join('')}
+              </select>
+              <button onclick="openPriceModal('${selPart.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition">+ Log Snapshot</button>
+            </div>
+          </div>
+          <div class="h-56"><canvas id="partTrendCanvas"></canvas></div>
+        </section>
+
+        <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+            <div>
+              <h3 class="font-semibold text-sm sm:text-base">Price History & Fluctuation Log (${allLogs.length} snapshots)</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">All researched baselines and manual revisions, newest first.</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs">
+              <thead class="bg-slate-50 dark:bg-slate-800/60 text-slate-500 dark:text-slate-400 text-[10px] uppercase tracking-wider">
+                <tr>
+                  <th class="py-2.5 px-4 text-left">Date</th>
+                  <th class="py-2.5 px-3 text-left">Part</th>
+                  <th class="py-2.5 px-3 text-right">Retail</th>
+                  <th class="py-2.5 px-3 text-right">Used</th>
+                  <th class="py-2.5 px-3 text-left">Source / Condition</th>
+                  <th class="py-2.5 px-3 text-left">Notes</th>
+                  <th class="py-2.5 px-4 text-right"></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80">
+                ${allLogs.map(h => `
+                  <tr class="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                    <td class="py-2.5 px-4 whitespace-nowrap font-mono text-[11px]">${escapeHtml(h.date)}</td>
+                    <td class="py-2.5 px-3 whitespace-nowrap"><span class="font-semibold">${escapeHtml(h.category)}</span></td>
+                    <td class="py-2.5 px-3 text-right tabular-nums font-semibold whitespace-nowrap">${fmtMoney(h.retailPrice)}</td>
+                    <td class="py-2.5 px-3 text-right tabular-nums text-emerald-600 dark:text-emerald-400 whitespace-nowrap">${fmtMoney(h.usedPrice)}</td>
+                    <td class="py-2.5 px-3"><div>${escapeHtml(h.source || '—')}</div><div class="text-[10px] text-slate-400">${escapeHtml(h.condition || '')}</div></td>
+                    <td class="py-2.5 px-3 text-slate-500 dark:text-slate-400 max-w-xs">${escapeHtml(h.note || '')}</td>
+                    <td class="py-2.5 px-4 text-right">
+                      <button onclick="deleteSnapshot('${h.partId}','${h.id}')" title="Delete snapshot" class="p-1 text-slate-400 hover:text-rose-500 transition"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `;
+      lucide.createIcons();
+      renderCharts(selPart);
+    }
+
+    function renderCharts(selPart) {
+      const isDark = document.documentElement.classList.contains('dark');
+      const gridColor = isDark ? 'rgba(148,163,184,0.12)' : 'rgba(15,23,42,0.08)';
+      const textColor = isDark ? '#94a3b8' : '#475569';
+
+      if (chartCumulative) chartCumulative.destroy();
+      if (chartBreakdown) chartBreakdown.destroy();
+      if (chartPartTrend) chartPartTrend.destroy();
+
+      // Build cumulative timeline across unique snapshot dates
+      const dates = [...new Set(state.parts.flatMap(p => (p.priceHistory || []).map(h => h.date)))].sort();
+      const cumRetail = dates.map(d => {
+        let sum = 0;
+        for (const p of state.parts) {
+          const upto = (p.priceHistory || []).filter(h => h.date <= d).sort((a, b) => a.date.localeCompare(b.date) || (a.timestamp || 0) - (b.timestamp || 0));
+          let lr = null;
+          for (const h of upto) if (h.retailPrice !== null && !isNaN(h.retailPrice)) lr = Number(h.retailPrice);
+          if (lr !== null) sum += lr;
+        }
+        return Number(sum.toFixed(2));
+      });
+      const cumFallback = dates.map(d => {
+        let sum = 0;
+        for (const p of state.parts) {
+          const upto = (p.priceHistory || []).filter(h => h.date <= d).sort((a, b) => a.date.localeCompare(b.date) || (a.timestamp || 0) - (b.timestamp || 0));
+          let lr = null, lu = null;
+          for (const h of upto) {
+            if (h.retailPrice !== null && !isNaN(h.retailPrice)) lr = Number(h.retailPrice);
+            if (h.usedPrice !== null && !isNaN(h.usedPrice)) lu = Number(h.usedPrice);
+          }
+          if (lu !== null) sum += lu; else if (lr !== null) sum += lr;
+        }
+        return Number(sum.toFixed(2));
+      });
+
+      chartCumulative = new Chart(document.getElementById('cumulativeCanvas'), {
+        type: 'line',
+        data: {
+          labels: dates,
+          datasets: [
+            { label: 'Retail Total ($)', data: cumRetail, borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.12)', tension: 0.25, fill: true, pointRadius: 4 },
+            { label: 'Used / Fallback Total ($)', data: cumFallback, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.08)', tension: 0.25, fill: true, pointRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: textColor, font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: textColor }, grid: { color: gridColor } },
+            y: { ticks: { color: textColor, callback: v => '$' + v.toLocaleString() }, grid: { color: gridColor } }
+          }
+        }
+      });
+
+      const sortedParts = [...state.parts].sort((a, b) => (b.retailPrice || 0) - (a.retailPrice || 0));
+      chartBreakdown = new Chart(document.getElementById('breakdownCanvas'), {
+        type: 'bar',
+        data: {
+          labels: sortedParts.map(p => p.category),
+          datasets: [{
+            label: 'Retail ($)',
+            data: sortedParts.map(p => p.retailPrice || 0),
+            backgroundColor: sortedParts.map(p => p.group === 'tower' ? '#2563eb' : '#8b5cf6'),
+            borderRadius: 6
+          }]
+        },
+        options: {
+          indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: textColor, callback: v => '$' + v }, grid: { color: gridColor } },
+            y: { ticks: { color: textColor, font: { size: 11 } }, grid: { display: false } }
+          }
+        }
+      });
+
+      const hist = [...(selPart.priceHistory || [])].sort((a, b) => a.date.localeCompare(b.date) || (a.timestamp || 0) - (b.timestamp || 0));
+      chartPartTrend = new Chart(document.getElementById('partTrendCanvas'), {
+        type: 'line',
+        data: {
+          labels: hist.map(h => h.date),
+          datasets: [
+            { label: 'Retail ($)', data: hist.map(h => h.retailPrice), borderColor: '#2563eb', backgroundColor: '#2563eb', spanGaps: true, tension: 0.2, pointRadius: 5 },
+            { label: 'Used ($)', data: hist.map(h => h.usedPrice), borderColor: '#10b981', backgroundColor: '#10b981', spanGaps: true, tension: 0.2, pointRadius: 5 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: textColor, font: { size: 11 } } } },
+          scales: {
+            x: { ticks: { color: textColor }, grid: { color: gridColor } },
+            y: { ticks: { color: textColor, callback: v => '$' + v }, grid: { color: gridColor } }
+          }
+        }
+      });
+    }
+
+    function renderPeripherals() {
+      const periphs = state.parts.filter(p => p.group === 'peripherals');
+      const totals = computeTotals('peripherals');
+      document.getElementById('viewContainer').innerHTML = `
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          ${periphs.map(p => `
+            <div class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400">
+                    <i data-lucide="${p.icon}" class="w-4 h-4"></i> ${escapeHtml(p.category)}
+                  </span>
+                  ${badgeHtml(p.verification)}
+                </div>
+                <h3 class="font-bold text-base leading-snug">${escapeHtml(p.model)}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">${escapeHtml(p.spec)}</p>
+                ${p.compatNote ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 pt-2 border-t border-slate-100 dark:border-slate-800">${escapeHtml(p.compatNote)}</p>` : ''}
+              </div>
+              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-end justify-between">
+                <div>
+                  <div class="text-[10px] uppercase tracking-wider text-slate-400">Retail / Used</div>
+                  <div class="text-lg font-bold tabular-nums">${fmtMoney(p.retailPrice)} <span class="text-xs font-medium text-emerald-600 dark:text-emerald-400">/ ${fmtMoney(p.usedPrice)}</span></div>
+                </div>
+                <button onclick="openPriceModal('${p.id}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white transition">Log Price</button>
+              </div>
+            </div>
+          `).join('')}
+        </section>
+
+        <section class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <h3 class="font-bold text-base">Monitor Specifications — MSI MAG 321UPX</h3>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Peripherals Total: <strong class="text-slate-900 dark:text-white">${fmtMoney(totals.retail)}</strong> retail · <strong class="text-emerald-600 dark:text-emerald-400">${fmtMoney(totals.used)}</strong> used</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+            ${[
+              ['Screen Size', '32" (31.5" viewable)'],
+              ['Panel', 'QD-OLED'],
+              ['Resolution', '3840 × 2160 (4K)'],
+              ['Refresh Rate', '240Hz'],
+              ['Response Time', '0.03ms GtG'],
+              ['Color Gamut', '99% DCI-P3']
+            ].map(([k, v]) => `
+              <div class="rounded-xl p-3 bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
+                <div class="text-[10px] uppercase tracking-wider text-slate-400">${k}</div>
+                <div class="font-semibold mt-1">${v}</div>
+              </div>
+            `).join('')}
+          </div>
+        </section>
+      `;
+      lucide.createIcons();
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      updateTabs();
+      if (tab === 'overview') renderOverview();
+      else if (tab === 'pricing') renderPricing();
+      else renderPeripherals();
+    }
+
+    function openModal(html) {
+      document.getElementById('modalPanel').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.add('hidden');
+    }
+
+    function openPriceModal(partId) {
+      const p = state.parts.find(x => x.id === partId);
+      if (!p) return;
+      const hist = [...(p.priceHistory || [])].sort((a, b) => b.date.localeCompare(a.date) || (b.timestamp || 0) - (a.timestamp || 0));
+      openModal(`
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <div>
+            <h3 class="font-bold text-sm">Log Price Snapshot — ${escapeHtml(p.category)}</h3>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-sm">${escapeHtml(p.model)}</p>
+          </div>
+          <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div class="p-5 space-y-3 overflow-y-auto text-xs">
+          <div class="grid grid-cols-3 gap-3">
+            <div>
+              <label class="block text-[11px] font-medium mb-1">Date</label>
+              <input id="pmDate" type="date" value="${TODAY}" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium mb-1">Retail ($)</label>
+              <input id="pmRetail" type="number" step="0.01" min="0" value="${p.retailPrice ?? ''}" placeholder="0.00" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium mb-1">Used ($)</label>
+              <input id="pmUsed" type="number" step="0.01" min="0" value="${p.usedPrice ?? ''}" placeholder="0.00" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-medium mb-1">Source / Retailer</label>
+              <input id="pmSource" type="text" placeholder="e.g. Best Buy / Newegg / eBay" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-medium mb-1">Condition</label>
+              <input id="pmCond" type="text" placeholder="e.g. New retail / Open-box" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium mb-1">Note</label>
+            <textarea id="pmNote" rows="2" placeholder="Optional promo code, shipping, or market note..." class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
+          </div>
+          <div class="pt-2 border-t border-slate-200 dark:border-slate-800">
+            <div class="text-[11px] font-semibold text-slate-500 mb-2">Recent Snapshots (${hist.length})</div>
+            <div class="space-y-1.5 max-h-36 overflow-y-auto">
+              ${hist.map(h => `
+                <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 dark:bg-slate-800/70">
+                  <span class="font-mono text-[10px]">${escapeHtml(h.date)}</span>
+                  <span class="tabular-nums">R: <strong>${fmtMoney(h.retailPrice)}</strong> · U: <strong class="text-emerald-600 dark:text-emerald-400">${fmtMoney(h.usedPrice)}</strong></span>
+                  <span class="text-[10px] text-slate-400 truncate max-w-[120px]">${escapeHtml(h.source || '')}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
+          <button onclick="closeModal()" class="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700">Cancel</button>
+          <button onclick="savePriceSnapshot('${p.id}')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white">Save Snapshot</button>
+        </div>
+      `);
+    }
+
+    function savePriceSnapshot(partId) {
+      const p = state.parts.find(x => x.id === partId);
+      if (!p) return;
+      const rVal = document.getElementById('pmRetail').value;
+      const uVal = document.getElementById('pmUsed').value;
+      if (rVal === '' && uVal === '') { showToast('Enter at least one price (retail or used).', 'error'); return; }
+      p.priceHistory.push({
+        id: 'ph-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        date: document.getElementById('pmDate').value || TODAY,
+        retailPrice: rVal === '' ? null : Number(rVal),
+        usedPrice: uVal === '' ? null : Number(uVal),
+        source: document.getElementById('pmSource').value.trim(),
+        condition: document.getElementById('pmCond').value.trim(),
+        note: document.getElementById('pmNote').value.trim(),
+        timestamp: Date.now()
+      });
+      syncPartPrices(p);
+      saveState();
+      closeModal();
+      switchTab(currentTab);
+      showToast('Price snapshot saved!', 'success');
+    }
+
+    function deleteSnapshot(partId, snapId) {
+      const p = state.parts.find(x => x.id === partId);
+      if (!p) return;
+      p.priceHistory = (p.priceHistory || []).filter(h => h.id !== snapId);
+      syncPartPrices(p);
+      saveState();
+      switchTab(currentTab);
+      showToast('Snapshot removed', 'info');
+    }
+
+    function openEditPartModal(partId) {
+      const p = state.parts.find(x => x.id === partId);
+      if (!p) return;
+      openModal(`
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 class="font-bold text-sm">Edit ${escapeHtml(p.category)}</h3>
+          <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div class="p-5 space-y-3 text-xs">
+          <div>
+            <label class="block text-[11px] font-medium mb-1">Model Name</label>
+            <input id="epModel" type="text" value="${escapeHtml(p.model)}" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium mb-1">Specifications</label>
+            <input id="epSpec" type="text" value="${escapeHtml(p.spec)}" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium mb-1">Verification Status</label>
+            <select id="epStatus" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              ${['confirmed', 'unconfirmed', 'tbd'].map(s => `<option value="${s}" ${p.verification===s?'selected':''}>${s}</option>`).join('')}
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium mb-1">Compatibility / Build Note</label>
+            <textarea id="epNote" rows="2" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">${escapeHtml(p.compatNote)}</textarea>
+          </div>
+        </div>
+        <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
+          <button onclick="closeModal()" class="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700">Cancel</button>
+          <button onclick="savePartEdit('${p.id}')" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white">Save Changes</button>
+        </div>
+      `);
+    }
+
+    function savePartEdit(partId) {
+      const p = state.parts.find(x => x.id === partId);
+      if (!p) return;
+      p.model = document.getElementById('epModel').value.trim() || p.model;
+      p.spec = document.getElementById('epSpec').value.trim();
+      p.verification = document.getElementById('epStatus').value;
+      p.compatNote = document.getElementById('epNote').value.trim();
+      saveState();
+      closeModal();
+      switchTab(currentTab);
+      showToast('Part updated!', 'success');
+    }
+
+    function openBuildMetaModal() {
+      openModal(`
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 class="font-bold text-sm">Edit Build Info</h3>
+          <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div class="p-5 space-y-3 text-xs">
+          <div>
+            <label class="block text-[11px] font-medium mb-1">Build Name</label>
+            <input id="bmName" type="text" value="${escapeHtml(state.buildName)}" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium mb-1">Build Status</label>
+            <input id="bmStatus" type="text" value="${escapeHtml(state.buildStatus)}" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-medium mb-1">Notes</label>
+            <textarea id="bmNotes" rows="3" class="w-full px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">${escapeHtml(state.notes)}</textarea>
+          </div>
+        </div>
+        <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
+          <button onclick="closeModal()" class="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700">Cancel</button>
+          <button onclick="state.buildName=document.getElementById('bmName').value.trim()||state.buildName; state.buildStatus=document.getElementById('bmStatus').value.trim()||state.buildStatus; state.notes=document.getElementById('bmNotes').value.trim(); saveState(); closeModal(); switchTab(currentTab); showToast('Build info saved','success');" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-blue-600 hover:bg-blue-500 text-white">Save</button>
+        </div>
+      `);
+    }
+
+    function downloadFile(content, filename, mime) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function csvCell(v) {
+      const s = String(v ?? '');
+      return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    }
+
+    // Event bindings
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.getElementById('modalBackdrop').addEventListener('click', e => { if (e.target.id === 'modalBackdrop') closeModal(); });
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      if (currentTab === 'pricing') renderPricing();
+    });
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      downloadFile(JSON.stringify(state, null, 2), 'x93_vault_backup.json', 'application/json');
+      showToast('Exported JSON backup', 'success');
+    });
+    document.getElementById('importJsonInput').addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !Array.isArray(parsed.parts)) throw new Error('Invalid format');
+          state = parsed;
+          saveState();
+          switchTab(currentTab);
+          showToast('Backup imported!', 'success');
+        } catch (err) { showToast('Invalid JSON file', 'error'); }
+      };
+      reader.readAsText(file);
+    });
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const rows = [['Date', 'Group', 'Category', 'Model', 'Retail USD', 'Used USD', 'Source', 'Condition', 'Note']];
+      for (const p of state.parts) {
+        for (const h of (p.priceHistory || [])) {
+          rows.push([h.date, p.group, p.category, p.model, h.retailPrice ?? '', h.usedPrice ?? '', h.source || '', h.condition || '', h.note || '']);
+        }
+      }
+      downloadFile(rows.map(r => r.map(csvCell).join(',')).join('\n'), 'x93_vault_price_history.csv', 'text/csv');
+      showToast('Exported CSV price history', 'success');
+    });
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      openModal(`
+        <div class="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+          <h3 class="font-bold text-sm">Reset to Dec 22, 2026 Baseline?</h3>
+          <button onclick="closeModal()" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div class="p-5 text-xs text-slate-600 dark:text-slate-300">This clears any custom edits or logged price revisions in your browser and restores the initial researched prices from December 22, 2026.</div>
+        <div class="px-5 py-3 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
+          <button onclick="closeModal()" class="px-3.5 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700">Cancel</button>
+          <button onclick="state=createInitialState(); saveState(); closeModal(); switchTab(currentTab); showToast('Reset to baseline','info');" class="px-4 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 hover:bg-rose-500 text-white">Reset</button>
+        </div>
+      `);
+    });
+
+    // Auto-sync live x93/prices.json when hosted on GitHub Pages
+    async function syncLivePricesJson() {
+      if (location.protocol === 'file:') return;
+      try {
+        const res = await fetch('./prices.json?v=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const remote = await res.json();
+        if (!remote || !Array.isArray(remote.parts)) return;
+
+        let added = 0;
+        for (const rPart of remote.parts) {
+          const localPart = state.parts.find(x => x.id === rPart.id);
+          if (!localPart) continue;
+          const existingIds = new Set((localPart.priceHistory || []).map(h => h.id));
+          for (const h of (rPart.priceHistory || [])) {
+            if (!existingIds.has(h.id)) {
+              localPart.priceHistory.push(h);
+              added++;
+            }
+          }
+          syncPartPrices(localPart);
+        }
+        if (remote.lastAutoUpdated) state.lastAutoUpdated = remote.lastAutoUpdated;
+        if (added > 0) {
+          saveState();
+          showToast(`Synced ${added} new X93 price snapshot${added === 1 ? '' : 's'}!`, 'success');
+        }
+        switchTab(currentTab);
+      } catch (err) {}
+    }
+
+    // Init
+    switchTab('overview');
+    syncLivePricesJson();
+  </script>
+</body>
+</html>

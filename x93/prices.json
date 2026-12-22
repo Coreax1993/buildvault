@@ -1,0 +1,360 @@
+{
+  "version": 1,
+  "buildName": "X93 \u2014 Ryzen 7 9800X3D \u00b7 RTX 5080",
+  "buildStatus": "Owned / Live Tracking (Weekly)",
+  "lastAutoUpdated": "2026-12-22T14:55:00Z",
+  "notes": "Standalone X93 tracker with MSI MAG 321UPX, HyperX Pulsefire Haste 2 Wireless (Black), and Glorious GMMK 2 96% (Black). Isolated from /buildvault/ root.",
+  "parts": [
+    {
+      "id": "cpu",
+      "group": "tower",
+      "category": "CPU",
+      "icon": "cpu",
+      "autoFetch": true,
+      "multiplier": 1,
+      "model": "AMD Ryzen 7 9800X3D",
+      "spec": "8-Core / 16-Thread, AM5, 3D V-Cache",
+      "searchQuery": "AMD Ryzen 7 9800X3D processor",
+      "verification": "confirmed",
+      "compatNote": "Socket AM5 \u2014 natively supported on MSI MAG X870E TOMAHAWK WIFI.",
+      "usedPrice": 323.0,
+      "retailPrice": 429.0,
+      "priceHistory": [
+        {
+          "id": "ph-x93-seed-cpu",
+          "date": "2026-12-22",
+          "usedPrice": 323.0,
+          "retailPrice": 429.0,
+          "source": "Best Buy / Newegg / eBay",
+          "condition": "New retail / Used eBay",
+          "note": "Best Buy $429 (reg $479); Newegg $399 w/ code AMDF27 (was $484.49); eBay used $323 (+$12.46 ship) to $349 (+$5 ship).",
+          "timestamp": 1797951300000
+        }
+      ]
+    },
+    {
+      "id": "gpu",
+      "group": "tower",
+      "category": "Graphics Card",
+      "icon": "monitor-play",
+      "autoFetch": true,
+      "multiplier": 1,
+      "model": "PNY GeForce RTX 5080 16GB GDDR7 OC Triple Fan",
+      "spec": "16GB GDDR7, VCG508016TFXPB1-O",
+      "searchQuery": "PNY GeForce RTX 5080 16GB GDDR7 OC VCG508016TFXPB1-O",
+      "verification": "confirmed",
+      "compatNote": "PCIe 5.0 \u00d716 GPU paired with 1000W ATX 3.1 PSU.",
+      "usedPrice": 1780.0,
+      "retailPrice": 1999.0,
+      "priceHistory": [
+        {
+          "id": "ph-x93-seed-gpu",
+          "date": "2026-12-22",
+          "usedPrice": 1780.0,
+          "retailPrice": 1999.0,
+          "source": "Walmart / Best Buy / eBay",
+          "condition": "New major retail / Used eBay",
+          "note": "Walmart $1,999.00 (OC Non-RGB), Best Buy $2,349.99 (sku/6616903), SuperWarehouse $1,831.26. eBay used $1,780.00 (+$18.79 ship); refurb $1,779.99.",
+          "timestamp": 1797951300001
+        }
+      ]
+    },
+    {
+      "id": "mb",
+      "group": "tower",
+      "category": "Motherboard",
+      "icon": "circuit-board",
+      "autoFetch": true,
+      "multiplier": 1,
+      "model": "MSI MAG X870E TOMAHAWK WIFI",
+      "spec": "ATX, AM5, DDR5, Wi-Fi 7, 5GbE \u00b7 BIOS 2.AC7 (2026-11-27)",
+      "searchQuery": "MSI MAG X870E TOMAHAWK WIFI motherboard",
+      "verification": "confirmed",
+      "compatNote": "Realtek RTL8126 5GbE; Qualcomm FastConnect 7800 Wi-Fi 7 HBS.",
+      "usedPrice": 177.0,
+      "retailPrice": 279.99,
+      "priceHistory": [
+        {
+          "id": "ph-x93-seed-mb",
+          "date": "2026-12-22",
+          "usedPrice": 177.0,
+          "retailPrice": 279.99,
+          "source": "Newegg / Best Buy / eBay",
+          "condition": "New retail / Used eBay",
+          "note": "Newegg $279.99 free ship / Best Buy $296.99 (was $329.99). eBay used $139.95\u2013$179.00 ($177.00 free ship); refurb $184.99\u2013$194.99.",
+          "timestamp": 1797951300002
+        }
+      ]
+    },
+    {
+      "id": "ram",
+      "group": "tower",
+      "category": "Memory",
+      "icon": "memory-stick",
+      "autoFetch": true,
+      "multiplier": 2,
+      "model": "Corsair VENGEANCE RGB 64GB (4 \u00d7 16GB) DDR5-6000 CL36",
+      "spec": "2\u00d7 CMH32GX5M2E6000Z36 kits (qty 2 price)",
+      "searchQuery": "Corsair VENGEANCE RGB 32GB 2x16GB DDR5 6000 CL36 CMH32GX5M2E6000Z36",
+      "verification": "confirmed",
+      "compatNote": "4-DIMM DDR5 configuration (2\u00d7 dual-channel kits). Auto-fetch multiplies single 32GB kit price \u00d72.",
+      "usedPrice": 840.0,
+      "retailPrice": 1019.98,
+      "priceHistory": [
+        {
+          "id": "ph-x93-seed-ram",
+          "date": "2026-12-22",
+          "usedPrice": 840.0,
+          "retailPrice": 1019.98,
+          "source": "Best Buy / Newegg / eBay",
+          "condition": "New retail (2\u00d7 kits) / Used sibling",
+          "note": "Best Buy $509.99/kit (comp $597.99; sku/6580806) \u00d72 = $1,019.98; Newegg equiv C36/F6000Z36 $597.99/kit (\u00d72 = $1,195.98). Used sibling $420/kit (\u00d72 = $840.00).",
+          "timestamp": 1797951300003
+        }
+      ]
+    },
+    {
+      "id": "ssd1",
+      "group": "tower",
+      "category": "Storage",
+      "icon": "hard-drive",
+      "autoFetch": true,
+      "multiplier": 1,
+      "model": "Samsung 9100 PRO 2TB M.2 PCIe 5.0 \u00d74 NVMe SSD",
+      "spec": "MZ-VAP2T0B/AM \u00b7 2TB PCIe Gen 5",
+      "searchQuery": "Samsung 9100 PRO 2TB NVMe SSD MZ-VAP2T0B",
+      "verification": "confirmed",
+      "compatNote": "Primary Gen 5 NVMe drive (SSD2 & SSD3 slots available).",
+      "usedPrice": 329.0,
+      "retailPrice": 372.17,
+      "priceHistory": [
+        {
+          "id": "ph-x93-seed-ssd1",
+          "date": "2026-12-22",
+          "usedPrice": 329.0,
+          "retailPrice": 372.17,
+          "source": "B&H / Newegg / eBay",
+          "condition": "New sale / Used eBay",
+          "note": "B&H sale $372.17 (MSRP $679.99); Best Buy & Newegg $399.99. eBay used $329.00\u2013$349.00 (+$7.21 ship).",
+          "timestamp": 1797951300004
+        }
+      ]
+    },
+    {
+      "id": "cooler",
+      "group": "tower",
+      "category": "CPU Cooler",
+      "icon": "fan",
+      "autoFetch": true,
+      "multiplier": 1,
+      "model": "Corsair NAUTILUS 360 RS ARGB",
+      "spec": "360mm AIO Liquid Cooler \u00b7 CW-9061059-WW",
+      "searchQuery": "Corsair NAUTILUS 360 RS ARGB Black AIO",
+      "verification": "confirmed",
+      "compatNote": "360mm AIO cooled by included radiator fans.",
+      "usedPrice": 69.95,
+      "retailPrice": 129.99,
+      "priceHistory": [
+        {
+          "id": "ph-x93-seed-cooler",
+          "date": "2026-12-22",
+          "usedPrice": 69.95,
+          "retailPrice": 129.99,
+          "source": "Walmart / Pangoly / eBay",
+          "condition": "New retail / Used eBay",
+          "note": "Walmart $129.99 new (Corsair CW-9060093-WW retail equivalent; Pangoly Dec 9, 2026 $116.99); generic Black used $69.95 (+$17.15 ship).",
+          "timestamp": 1797951300005
+        }
+      ]
+    },
+    {
+      "id": "psu",
+      "group": "tower",
+      "category": "Power Supply",
+      "icon": "zap",
+      "autoFetch": true,
+      "multiplier": 1,
+      "model": "MSI MAG A1000GL PCIE5 1000W, 80 PLUS Gold",
+      "spec": "Fully Modular ATX 3.1 / PCIe 5.1, 1000W",
+      "searchQuery": "MSI MAG A1000GL PCIE5 1000W power supply",
+      "verification": "confirmed",
+      "compatNote": "Native 12V-2x6 cable for RTX 5080.",
+      "usedPrice": null,
+      "retailPrice": 134.99,
+      "priceHistory": [
+        {
+          "id": "ph-x93-seed-psu",
+          "date": "2026-12-22",
+          "usedPrice": null,
+          "retailPrice": 134.99,
+          "source": "Best Buy / eBay",
+          "condition": "New retail / Refurb note",
+          "note": "Best Buy $134.99 ($142.99 Walmart, $149.99 Newegg Business). No private used verified; MSI factory refurb on eBay $89.99 free ship.",
+          "timestamp": 1797951300006
+        }
+      ]
+    },
+    {
+      "id": "case",
+      "group": "tower",
+      "category": "Case",
+      "icon": "box",
+      "autoFetch": true,
+      "multiplier": 1,
+      "model": "Corsair FRAME 4500X Black",
+      "spec": "Panoramic Glass Mid-Tower \u00b7 CC-9011314-WW",
+      "searchQuery": "Corsair FRAME 4500X Black PC case CC-9011314-WW",
+      "verification": "confirmed",
+      "compatNote": "Houses X870E ATX board, RTX 5080 & 360mm AIO.",
+      "usedPrice": null,
+      "retailPrice": 149.99,
+      "priceHistory": [
+        {
+          "id": "ph-x93-seed-case",
+          "date": "2026-12-22",
+          "usedPrice": null,
+          "retailPrice": 149.99,
+          "source": "B&H / Corsair",
+          "condition": "New retail",
+          "note": "CC-9011314-WW $149.99 B&H (+$16.60 ship), $176.99 Newegg, $189.99 Corsair/Micro Center. No used listing.",
+          "timestamp": 1797951300007
+        }
+      ]
+    },
+    {
+      "id": "fans",
+      "group": "tower",
+      "category": "Case Fans",
+      "icon": "wind",
+      "autoFetch": false,
+      "multiplier": 1,
+      "model": "Corsair LX120 RGB \u00d73 + RS120 ARGB \u00d71 + RS120-R ARGB \u00d76 (Black)",
+      "spec": "10\u00d7 120mm Fans Bundle (Black)",
+      "searchQuery": "",
+      "verification": "confirmed",
+      "compatNote": "Multi-pack bundle (kept manual so auto-fetch does not misprice individual singles).",
+      "usedPrice": null,
+      "retailPrice": 199.96,
+      "priceHistory": [
+        {
+          "id": "ph-x93-seed-fans",
+          "date": "2026-12-22",
+          "usedPrice": null,
+          "retailPrice": 199.96,
+          "source": "Best Buy / B&H",
+          "condition": "New retail bundle",
+          "note": "$79.99 LX120 3pk + $15.99 RS120 + 2\u00d7$51.99 RS120-R 3pk = $199.96. No complete used set (LX120 3pk used/open-box $59.99\u2013$75.00).",
+          "timestamp": 1797951300008
+        }
+      ]
+    },
+    {
+      "id": "hub",
+      "group": "tower",
+      "category": "Fan / RGB Hub",
+      "icon": "sliders-horizontal",
+      "autoFetch": false,
+      "multiplier": 1,
+      "model": "Corsair COMMANDER DUO; Corsair iCUE LINK System Hub",
+      "spec": "ARGB & iCUE LINK Controllers",
+      "searchQuery": "",
+      "verification": "confirmed",
+      "compatNote": "iCUE LINK System Hub priced at $0.00 here \u2014 already included inside the LX120 RGB 3-pack starter kit (no double-counting).",
+      "usedPrice": null,
+      "retailPrice": 29.99,
+      "priceHistory": [
+        {
+          "id": "ph-x93-seed-hub",
+          "date": "2026-12-22",
+          "usedPrice": null,
+          "retailPrice": 29.99,
+          "source": "Best Buy",
+          "condition": "New retail (no double-count)",
+          "note": "COMMANDER DUO $29.99 only. iCUE LINK System Hub ($52.79 standalone) is $0.00 here \u2014 already included inside LX120 RGB 3-pack starter kit.",
+          "timestamp": 1797951300009
+        }
+      ]
+    },
+    {
+      "id": "monitor",
+      "group": "peripherals",
+      "category": "Monitor",
+      "icon": "monitor",
+      "autoFetch": true,
+      "multiplier": 1,
+      "model": "MSI MAG 321UPX \u2014 32\" 4K 240Hz QD-OLED",
+      "spec": "31.5\" Viewable \u00b7 3840\u00d72160 (4K UHD) \u00b7 240Hz \u00b7 0.03ms \u00b7 QD-OLED",
+      "searchQuery": "MSI MAG 321UPX QD-OLED 32 4K 240Hz monitor",
+      "verification": "confirmed",
+      "compatNote": "SKU corrected from MAG 321UPBX to MAG 321UPX.",
+      "usedPrice": 599.99,
+      "retailPrice": 849.99,
+      "priceHistory": [
+        {
+          "id": "ph-x93-seed-monitor",
+          "date": "2026-12-22",
+          "usedPrice": 599.99,
+          "retailPrice": 849.99,
+          "source": "Walmart / eBay Starlit Partner",
+          "condition": "New retail / Refurb-Used",
+          "note": "SKU fixed to MAG 321UPX. Walmart new $849.99 (other sellers from $749.99); eBay certified refurb $599.99 free ship (pre-owned $499.59\u2013$589.00).",
+          "timestamp": 1797951300010
+        }
+      ]
+    },
+    {
+      "id": "mouse",
+      "group": "peripherals",
+      "category": "Mouse",
+      "icon": "mouse",
+      "autoFetch": true,
+      "multiplier": 1,
+      "model": "HyperX Pulsefire Haste 2 Wireless \u2014 Black",
+      "spec": "Lightweight Wireless Optical RGB \u00b7 Black",
+      "searchQuery": "HyperX Pulsefire Haste 2 Wireless Gaming Mouse Black",
+      "verification": "confirmed",
+      "compatNote": "Matches Sheet2 Black wireless edition.",
+      "usedPrice": 50.99,
+      "retailPrice": 89.99,
+      "priceHistory": [
+        {
+          "id": "ph-x93-seed-mouse",
+          "date": "2026-12-22",
+          "usedPrice": 50.99,
+          "retailPrice": 89.99,
+          "source": "HyperX / eBay",
+          "condition": "New direct / Used eBay",
+          "note": "HyperX direct $89.99; eBay used $50.99 free ship.",
+          "timestamp": 1797951300011
+        }
+      ]
+    },
+    {
+      "id": "keyboard",
+      "group": "peripherals",
+      "category": "Keyboard",
+      "icon": "keyboard",
+      "autoFetch": true,
+      "multiplier": 1,
+      "model": "Glorious GMMK 2 Prebuilt 96% Full Size Wired Mechanical Linear Switch Gaming Keyboard \u2014 Black",
+      "spec": "96% Full Size \u00b7 Wired \u00b7 Hotswappable \u00b7 Linear Switches \u00b7 Black",
+      "searchQuery": "Glorious GMMK 2 Prebuilt 96 Full Size Wired Mechanical Keyboard Black",
+      "verification": "confirmed",
+      "compatNote": "Exact Best Buy product title confirmed.",
+      "usedPrice": 28.95,
+      "retailPrice": 49.99,
+      "priceHistory": [
+        {
+          "id": "ph-x93-seed-keyboard",
+          "date": "2026-12-22",
+          "usedPrice": 28.95,
+          "retailPrice": 49.99,
+          "source": "Best Buy / eBay",
+          "condition": "New sale / Used eBay",
+          "note": "Best Buy sale $49.99 (was $119.99); eBay used $28.95\u2013$37.50.",
+          "timestamp": 1797951300012
+        }
+      ]
+    }
+  ]
+}
