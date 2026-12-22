@@ -3,7 +3,7 @@ name: Update Live X93 Prices
 on:
   schedule:
     # Runs Sun, Mon, Tue, Fri at 17:00 UTC (~12:00 PM EST / 9:00 AM PT)
-    - cron: '0 17 * * 0,1,2,5'
+    - cron: '0 17 * * 1,5'
   workflow_dispatch: # Lets you click "Run workflow" anytime for an immediate refresh
 
 permissions:
