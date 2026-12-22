@@ -3,7 +3,7 @@ name: Update Live PC Prices
 on:
   schedule:
     # Runs every Monday at 13:00 UTC (~8:00 AM ET) — ~44 searches/month (fits SerpApi free tier)
-    - - cron: '0 17 * * 0,1,2,5'
+    - cron: '0 17 * * 0,1,2,5'
   workflow_dispatch: # Lets you click "Run workflow" anytime for an immediate refresh
 
 permissions:
