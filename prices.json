@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "buildName": "Ryzen 7 7800X3D \u00b7 RTX 5070 Build",
+  "buildStatus": "Live Tracking (Auto-Weekly)",
+  "lastAutoUpdated": "2026-12-22T14:55:00Z",
+  "notes": "Automatically refreshed weekly via GitHub Actions + SerpApi. Baseline seeded from Dec 22, 2026 live US pricing and attached screenshots.",
+  "parts": [
+    {
+      "id": "cpu",
+      "group": "tower",
+      "category": "CPU",
+      "icon": "cpu",
+      "model": "AMD Ryzen 7 7800X3D",
+      "spec": "8-Core / 16-Thread, AM5, 3D V-Cache",
+      "searchQuery": "AMD Ryzen 7 7800X3D processor",
+      "verification": "confirmed",
+      "compatNote": "Socket AM5 \u2014 natively supported by Gigabyte B650 AORUS ELITE AX.",
+      "usedPrice": 279.95,
+      "retailPrice": 360.0,
+      "priceHistory": [
+        {
+          "id": "ph-seed-cpu",
+          "date": "2026-12-22",
+          "usedPrice": 279.95,
+          "retailPrice": 360.0,
+          "source": "Best Buy / Newegg / eBay",
+          "condition": "New retail / Used eBay",
+          "note": "Best Buy $360.00 (was $449.00); Newegg $339.00 w/ code AMDF32; eBay used $279.95 (range $230.00\u2013$299.99).",
+          "timestamp": 1797951300000
+        }
+      ]
+    },
+    {
+      "id": "gpu",
+      "group": "tower",
+      "category": "Graphics Card",
+      "icon": "monitor-play",
+      "model": "PNY GeForce RTX 5070 OC \u2014 12GB GDDR7",
+      "spec": "Triple Fan, VCG507012TFXPB1-O, 250W TDP",
+      "searchQuery": "PNY GeForce RTX 5070 OC 12GB GDDR7 VCG507012TFXPB1-O",
+      "verification": "confirmed",
+      "compatNote": "Recommended PSU 650W \u2014 paired well with RM750e 750W. 300mm length fits NZXT H5 Flow (2024).",
+      "usedPrice": 919.99,
+      "retailPrice": 1049.99,
+      "priceHistory": [
+        {
+          "id": "ph-seed-gpu",
+          "date": "2026-12-22",
+          "usedPrice": 919.99,
+          "retailPrice": 1049.99,
+          "source": "Best Buy / Newegg / Refreshed",
+          "condition": "New retail / Refurbished proxy",
+          "note": "Best Buy $1,049.99 (sku/6620352); Newegg $1,079.99 (list $1,123.99). Newegg Refreshed RTX 5070 12GB refurb $919.99.",
+          "timestamp": 1797951300001
+        }
+      ]
+    },
+    {
+      "id": "mb",
+      "group": "tower",
+      "category": "Motherboard",
+      "icon": "circuit-board",
+      "model": "Gigabyte B650 AORUS ELITE AX",
+      "spec": "ATX, AM5, DDR5, Wi-Fi 6E, 2.5GbE",
+      "searchQuery": "Gigabyte B650 AORUS ELITE AX motherboard",
+      "verification": "confirmed",
+      "compatNote": "Standard ATX fits NZXT H5 Flow (2024) mid-tower.",
+      "usedPrice": 119.98,
+      "retailPrice": 269.99,
+      "priceHistory": [
+        {
+          "id": "ph-seed-mb",
+          "date": "2026-12-22",
+          "usedPrice": 119.98,
+          "retailPrice": 269.99,
+          "source": "Newegg / Best Buy / eBay",
+          "condition": "New retail / Open-box eBay",
+          "note": "Newegg direct $269.99 (also $229.99 new on Best Buy/eBay); eBay open-box $119.98 (used range $69.99\u2013$125.00).",
+          "timestamp": 1797951300002
+        }
+      ]
+    },
+    {
+      "id": "ram",
+      "group": "tower",
+      "category": "Memory",
+      "icon": "memory-stick",
+      "model": "Corsair Vengeance RGB 32GB (2 \u00d7 16GB) DDR5-6000 CL36",
+      "spec": "32GB Dual-Channel DDR5-6000 CL36",
+      "searchQuery": "Corsair Vengeance RGB 32GB 2x16GB DDR5 6000 CL36",
+      "verification": "confirmed",
+      "compatNote": "Enable EXPO/XMP in BIOS for 6000 MT/s CL36.",
+      "usedPrice": 420.0,
+      "retailPrice": 509.99,
+      "priceHistory": [
+        {
+          "id": "ph-seed-ram",
+          "date": "2026-12-22",
+          "usedPrice": 420.0,
+          "retailPrice": 509.99,
+          "source": "Best Buy / Newegg / eBay",
+          "condition": "New retail / Used sibling",
+          "note": "Best Buy $509.99 (comp $597.99; sku/6580806); Newegg equiv C36/F6000Z36 $597.99. Used sibling eBay $420.00 (+$6.32 ship).",
+          "timestamp": 1797951300003
+        }
+      ]
+    },
+    {
+      "id": "ssd",
+      "group": "tower",
+      "category": "Storage",
+      "icon": "hard-drive",
+      "model": "WD Green SN3000 2TB NVMe SSD",
+      "spec": "M.2 2280 PCIe 4.0 \u00d74 NVMe, WDS200T4G0E-00CPS0",
+      "searchQuery": "WD Green SN3000 2TB NVMe SSD WDS200T4G0E",
+      "verification": "confirmed",
+      "compatNote": "QLC NVMe PCIe 4.0 drive \u2014 up to 5,000 MB/s read.",
+      "usedPrice": null,
+      "retailPrice": 239.02,
+      "priceHistory": [
+        {
+          "id": "ph-seed-ssd",
+          "date": "2026-12-22",
+          "usedPrice": null,
+          "retailPrice": 239.02,
+          "source": "Newegg",
+          "condition": "New retail",
+          "note": "Newegg direct $239.02 (other marketplace sellers up to $537.00). No verified used listing.",
+          "timestamp": 1797951300004
+        }
+      ]
+    },
+    {
+      "id": "cooler",
+      "group": "tower",
+      "category": "CPU Cooler",
+      "icon": "fan",
+      "model": "Cooler Master Hyper 212 3DHP ARGB",
+      "spec": "Single-Tower Air Cooler, MAY-T2HP-217PA-R1",
+      "searchQuery": "Cooler Master Hyper 212 3DHP ARGB",
+      "verification": "confirmed",
+      "compatNote": "Ample clearance in NZXT H5 Flow (2024) (175mm max cooler height).",
+      "usedPrice": null,
+      "retailPrice": 29.99,
+      "priceHistory": [
+        {
+          "id": "ph-seed-cooler",
+          "date": "2026-12-22",
+          "usedPrice": null,
+          "retailPrice": 29.99,
+          "source": "Best Buy",
+          "condition": "New retail",
+          "note": "Best Buy $29.99 (sku/6675645). No verified used listing for 3DHP SKU.",
+          "timestamp": 1797951300005
+        }
+      ]
+    },
+    {
+      "id": "psu",
+      "group": "tower",
+      "category": "Power Supply",
+      "icon": "zap",
+      "model": "Corsair RM750e \u2014 750W, 80 Plus Gold",
+      "spec": "Fully Modular ATX 3.1 / PCIe 5.1, 12V-2x6 cable",
+      "searchQuery": "Corsair RM750e 750W ATX 3.1 Gold",
+      "verification": "confirmed",
+      "compatNote": "Includes native 12V-2x6 cable for RTX 5070.",
+      "usedPrice": null,
+      "retailPrice": 89.99,
+      "priceHistory": [
+        {
+          "id": "ph-seed-psu",
+          "date": "2026-12-22",
+          "usedPrice": null,
+          "retailPrice": 89.99,
+          "source": "Newegg",
+          "condition": "New sale (free ship)",
+          "note": "Newegg $89.99 sale (was $114.99\u2013$124.99, free ship). Cybenetics Gold (2025 revision).",
+          "timestamp": 1797951300006
+        }
+      ]
+    },
+    {
+      "id": "case",
+      "group": "tower",
+      "category": "Case",
+      "icon": "box",
+      "model": "NZXT H5 Flow (2024) \u2014 White",
+      "spec": "Compact ATX Mid-Tower, CC-H52FW-01, 2 fans included",
+      "searchQuery": "NZXT H5 Flow 2024 White CC-H52FW-01",
+      "verification": "confirmed",
+      "compatNote": "Supports ATX motherboard, up to 365mm GPU & 175mm CPU cooler.",
+      "usedPrice": null,
+      "retailPrice": 89.99,
+      "priceHistory": [
+        {
+          "id": "ph-seed-case",
+          "date": "2026-12-22",
+          "usedPrice": null,
+          "retailPrice": 89.99,
+          "source": "NZXT / Newegg",
+          "condition": "New direct",
+          "note": "Direct from NZXT / Newegg $89.99 (RGB Edition $122.99).",
+          "timestamp": 1797951300007
+        }
+      ]
+    },
+    {
+      "id": "monitor",
+      "group": "peripherals",
+      "category": "Monitor",
+      "icon": "monitor",
+      "model": "Alienware AW2726DM",
+      "spec": "27\" (26.5\" viewable) \u00b7 QD-OLED \u00b7 2560\u00d71440 (QHD) \u00b7 240Hz \u00b7 0.03ms GtG \u00b7 99% DCI-P3",
+      "searchQuery": "Alienware AW2726DM 27 QD-OLED 240Hz monitor",
+      "verification": "confirmed",
+      "compatNote": "DisplayPort / HDMI. Great match for RTX 5070 1440p high-refresh gaming.",
+      "usedPrice": 306.99,
+      "retailPrice": 319.99,
+      "priceHistory": [
+        {
+          "id": "ph-seed-monitor",
+          "date": "2026-12-22",
+          "usedPrice": 306.99,
+          "retailPrice": 319.99,
+          "source": "Best Buy / Newegg",
+          "condition": "New sale / Open-Box Good",
+          "note": "Best Buy $319.99 sale (comp $349.99); Newegg $319.00; Best Buy Open-Box $303.99\u2013$309.99.",
+          "timestamp": 1797951300008
+        }
+      ]
+    },
+    {
+      "id": "mouse",
+      "group": "peripherals",
+      "category": "Mouse",
+      "icon": "mouse",
+      "model": "HyperX Pulsefire Haste 2 Wireless \u2014 White",
+      "spec": "Lightweight Wireless Optical RGB \u00b7 Model 6N0A9AA \u00b7 Best Buy SKU 12586457",
+      "searchQuery": "HyperX Pulsefire Haste 2 Wireless White 6N0A9AA",
+      "verification": "confirmed",
+      "compatNote": "Sold & shipped by HP Inc (screenshot confirms White / 6N0A9AA).",
+      "usedPrice": 50.99,
+      "retailPrice": 59.99,
+      "priceHistory": [
+        {
+          "id": "ph-seed-mouse",
+          "date": "2026-12-22",
+          "usedPrice": 50.99,
+          "retailPrice": 59.99,
+          "source": "HP Inc (eBay) / Best Buy",
+          "condition": "New official / Used eBay",
+          "note": "HP Inc official eBay new $59.99 free ship (list $89.99); eBay used $50.99 free ship.",
+          "timestamp": 1797951300009
+        }
+      ]
+    },
+    {
+      "id": "keyboard",
+      "group": "peripherals",
+      "category": "Keyboard",
+      "icon": "keyboard",
+      "model": "AULA F99 96% Wireless Mechanical Keyboard \u2014 Blue, Black",
+      "spec": "Hot Swap \u00b7 RGB \u00b7 8000 mAh \u00b7 NumPad \u00b7 Tri-Connect",
+      "searchQuery": "AULA F99 96% Wireless Mechanical Keyboard",
+      "verification": "confirmed",
+      "compatNote": "Local Target Frankfort (Aisle B40) screenshot price $69.99.",
+      "usedPrice": 45.99,
+      "retailPrice": 69.99,
+      "priceHistory": [
+        {
+          "id": "ph-seed-keyboard",
+          "date": "2026-12-22",
+          "usedPrice": 45.99,
+          "retailPrice": 69.99,
+          "source": "Target (screenshot) / eBay",
+          "condition": "New retail / Open-box eBay",
+          "note": "Target $69.99 (from attached screenshot, Frankfort Aisle B40); eBay open-box/refurb $38.08\u2013$54.99 ($45.99 example).",
+          "timestamp": 1797951300010
+        }
+      ]
+    }
+  ]
+}
