@@ -1,0 +1,39 @@
+name: Update Live X93 Prices
+
+on:
+  schedule:
+    # Runs Sun, Mon, Tue, Fri at 17:00 UTC (~12:00 PM EST / 9:00 AM PT)
+    - cron: '0 17 * * 0,1,2,5'
+  workflow_dispatch: # Lets you click "Run workflow" anytime for an immediate refresh
+
+permissions:
+  contents: write
+
+jobs:
+  update-x93-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch latest X93 retail prices
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+        run: python3 scripts/update_x93_prices.py
+
+      - name: Commit & push updated x93/prices.json
+        run: |
+          if [ -n "$(git status --porcelain x93/prices.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add x93/prices.json
+            git commit -m "chore: auto-update x93/prices.json ($(date -u +%Y-%m-%d))"
+            git push
+          else
+            echo "No X93 price changes to commit."
+          fi
