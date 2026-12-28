@@ -2,7 +2,7 @@
   "version": 1,
   "buildName": "Ryzen 7 7800X3D \u00b7 RTX 5070 Build",
   "buildStatus": "Live Tracking (Auto-Weekly)",
-  "lastAutoUpdated": "2026-12-25T17:26:40Z",
+  "lastAutoUpdated": "2026-12-28T17:32:53Z",
   "notes": "Automatically refreshed weekly via GitHub Actions + SerpApi. Baseline seeded from Dec 22, 2026 live US pricing and attached screenshots.",
   "parts": [
     {
@@ -16,7 +16,7 @@
       "verification": "confirmed",
       "compatNote": "Socket AM5 \u2014 natively supported by Gigabyte B650 AORUS ELITE AX.",
       "usedPrice": 279.95,
-      "retailPrice": 459.99,
+      "retailPrice": 286.99,
       "priceHistory": [
         {
           "id": "ph-seed-cpu",
@@ -37,6 +37,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: Motherboard CPU Combo - GIGABYTE B650M AORUS ELITE AX Bundle with AMD Ryzen 7 7800X3D",
           "timestamp": 1798219600694
+        },
+        {
+          "id": "ph-auto-2026-12-28-cpu",
+          "date": "2026-12-28",
+          "retailPrice": 286.99,
+          "usedPrice": null,
+          "source": "Newegg.com - SenyTech Global",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: AMD Ryzen 7 7800X3D Ryzen 7 7000 Series Zen 4 8-Core 4.2 GHz",
+          "timestamp": 1798479173119
         }
       ]
     },
@@ -51,7 +61,7 @@
       "verification": "confirmed",
       "compatNote": "Recommended PSU 650W \u2014 paired well with RM750e 750W. 300mm length fits NZXT H5 Flow (2024).",
       "usedPrice": 919.99,
-      "retailPrice": 929.99,
+      "retailPrice": 1019.99,
       "priceHistory": [
         {
           "id": "ph-seed-gpu",
@@ -72,6 +82,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: Zotac GAMING GeForce RTX 5070 Twin Edge OC 12GB GDDR7 Graphics Card",
           "timestamp": 1798219600695
+        },
+        {
+          "id": "ph-auto-2026-12-28-gpu",
+          "date": "2026-12-28",
+          "retailPrice": 1019.99,
+          "usedPrice": null,
+          "source": "Newegg.com",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: AORUS GeForce RTX 5070 INFINITY 12G Graphics Card",
+          "timestamp": 1798479173120
         }
       ]
     },
@@ -107,6 +127,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: Gigabyte B650 AORUS ELITE AX AMD AM5 ATX Motherboard",
           "timestamp": 1798219600696
+        },
+        {
+          "id": "ph-auto-2026-12-28-mb",
+          "date": "2026-12-28",
+          "retailPrice": 149.99,
+          "usedPrice": null,
+          "source": "Best Buy",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: Gigabyte B650 AORUS elite AX AM5 ATX Motherboard",
+          "timestamp": 1798479173121
         }
       ]
     },
@@ -121,7 +151,7 @@
       "verification": "confirmed",
       "compatNote": "Enable EXPO/XMP in BIOS for 6000 MT/s CL36.",
       "usedPrice": 420.0,
-      "retailPrice": 319.99,
+      "retailPrice": 499.99,
       "priceHistory": [
         {
           "id": "ph-seed-ram",
@@ -142,6 +172,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: CORSAIR Vengeance RGB 16GB DDR5 6000 CL36 288-Pin PC RAM Desktop Memory AMD EXPO and Intel",
           "timestamp": 1798219600697
+        },
+        {
+          "id": "ph-auto-2026-12-28-ram",
+          "date": "2026-12-28",
+          "retailPrice": 499.99,
+          "usedPrice": null,
+          "source": "Corsair.com",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: Corsair Vengeance 32GB DDR5 Memory Kit",
+          "timestamp": 1798479173122
         }
       ]
     },
@@ -177,6 +217,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: Western Digital WD Green SN3000",
           "timestamp": 1798219600698
+        },
+        {
+          "id": "ph-auto-2026-12-28-ssd",
+          "date": "2026-12-28",
+          "retailPrice": 99.99,
+          "usedPrice": null,
+          "source": "Best Buy",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: SanDisk WD Green SN3000 PCIe NVMe",
+          "timestamp": 1798479173123
         }
       ]
     },
@@ -212,6 +262,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: Cooler Master Hyper 212 3DHP CPU Cooler",
           "timestamp": 1798219600699
+        },
+        {
+          "id": "ph-auto-2026-12-28-cooler",
+          "date": "2026-12-28",
+          "retailPrice": 29.99,
+          "usedPrice": null,
+          "source": "Best Buy",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: Cooler Master Hyper 212 3DHP",
+          "timestamp": 1798479173124
         }
       ]
     },
@@ -226,7 +286,7 @@
       "verification": "confirmed",
       "compatNote": "Includes native 12V-2x6 cable for RTX 5070.",
       "usedPrice": null,
-      "retailPrice": 89.99,
+      "retailPrice": 69.99,
       "priceHistory": [
         {
           "id": "ph-seed-psu",
@@ -247,6 +307,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: Corsair RM750e Fully Modular ATX Power Supply",
           "timestamp": 1798219600700
+        },
+        {
+          "id": "ph-auto-2026-12-28-psu",
+          "date": "2026-12-28",
+          "retailPrice": 69.99,
+          "usedPrice": null,
+          "source": "B&H Photo-Video-Audio",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: Corsair RM750x SHIFT 80 PLUS Gold Fully Modular ATX Power Supply",
+          "timestamp": 1798479173125
         }
       ]
     },
@@ -282,6 +352,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: NZXT S5 RGB Compact ATX Mid-Tower Case",
           "timestamp": 1798219600701
+        },
+        {
+          "id": "ph-auto-2026-12-28-case",
+          "date": "2026-12-28",
+          "retailPrice": 49.99,
+          "usedPrice": null,
+          "source": "Newegg.com",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: NZXT S5 RGB Compact ATX Mid-Tower Case",
+          "timestamp": 1798479173126
         }
       ]
     },
@@ -296,7 +376,7 @@
       "verification": "confirmed",
       "compatNote": "DisplayPort / HDMI. Great match for RTX 5070 1440p high-refresh gaming.",
       "usedPrice": 306.99,
-      "retailPrice": 239.99,
+      "retailPrice": 238.98,
       "priceHistory": [
         {
           "id": "ph-seed-monitor",
@@ -317,6 +397,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: Alienware 27\" Gaming Monitor AW2724DM",
           "timestamp": 1798219600702
+        },
+        {
+          "id": "ph-auto-2026-12-28-monitor",
+          "date": "2026-12-28",
+          "retailPrice": 238.98,
+          "usedPrice": null,
+          "source": "Walmart - PrimeGear Tech",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: Alienware 27\" Gaming Monitor AW2724DM",
+          "timestamp": 1798479173127
         }
       ]
     },
@@ -331,7 +421,7 @@
       "verification": "confirmed",
       "compatNote": "Sold & shipped by HP Inc (screenshot confirms White / 6N0A9AA).",
       "usedPrice": 50.99,
-      "retailPrice": 97.99,
+      "retailPrice": 39.99,
       "priceHistory": [
         {
           "id": "ph-seed-mouse",
@@ -352,6 +442,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: Pulsefire Haste 2 Wireless Ultra-Lightweight Gaming Mouse | 26K DPI | 61g Mouse Weight | 1",
           "timestamp": 1798219600703
+        },
+        {
+          "id": "ph-auto-2026-12-28-mouse",
+          "date": "2026-12-28",
+          "retailPrice": 39.99,
+          "usedPrice": null,
+          "source": "Target",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: HyperX Pulsefire Haste 2 Core Wireless Gaming Mouse",
+          "timestamp": 1798479173128
         }
       ]
     },
@@ -366,7 +466,7 @@
       "verification": "confirmed",
       "compatNote": "Local Target Frankfort (Aisle B40) screenshot price $69.99.",
       "usedPrice": 45.99,
-      "retailPrice": 64.99,
+      "retailPrice": 54.99,
       "priceHistory": [
         {
           "id": "ph-seed-keyboard",
@@ -387,6 +487,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: Aula F99 Pro Knob Mechanical Keyboard",
           "timestamp": 1798219600704
+        },
+        {
+          "id": "ph-auto-2026-12-28-keyboard",
+          "date": "2026-12-28",
+          "retailPrice": 54.99,
+          "usedPrice": null,
+          "source": "Walmart - CMSales-ALL RETURNS VERIFIED",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: AULA F99 Pro 99-Key Wireless Mechanical Gaming Keyboard",
+          "timestamp": 1798479173129
         }
       ]
     }
