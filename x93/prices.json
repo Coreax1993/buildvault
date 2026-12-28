@@ -2,7 +2,7 @@
   "version": 1,
   "buildName": "X93 \u2014 Ryzen 7 9800X3D \u00b7 RTX 5080",
   "buildStatus": "Owned / Live Tracking (Weekly)",
-  "lastAutoUpdated": "2026-12-25T17:28:10Z",
+  "lastAutoUpdated": "2026-12-28T17:36:14Z",
   "notes": "Standalone X93 tracker with MSI MAG 321UPX, HyperX Pulsefire Haste 2 Wireless (Black), and Glorious GMMK 2 96% (Black). Isolated from /buildvault/ root.",
   "parts": [
     {
@@ -18,7 +18,7 @@
       "verification": "confirmed",
       "compatNote": "Socket AM5 \u2014 natively supported on MSI MAG X870E TOMAHAWK WIFI.",
       "usedPrice": 323.0,
-      "retailPrice": 449.99,
+      "retailPrice": 434.0,
       "priceHistory": [
         {
           "id": "ph-x93-seed-cpu",
@@ -39,6 +39,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: AMD Ryzen 7 9800X3D 8-Core Processor",
           "timestamp": 1798219690809
+        },
+        {
+          "id": "ph-x93-auto-2026-12-28-cpu",
+          "date": "2026-12-28",
+          "retailPrice": 434.0,
+          "usedPrice": null,
+          "source": "Newegg.com",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: AMD Ryzen 7 9800X3D 8-Core Processor",
+          "timestamp": 1798479374040
         }
       ]
     },
@@ -55,7 +65,7 @@
       "verification": "confirmed",
       "compatNote": "PCIe 5.0 \u00d716 GPU paired with 1000W ATX 3.1 PSU.",
       "usedPrice": 1780.0,
-      "retailPrice": 2084.99,
+      "retailPrice": 1884.99,
       "priceHistory": [
         {
           "id": "ph-x93-seed-gpu",
@@ -76,6 +86,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: Pny Nvidia Geforce Rtx 5080 Oc Triple Fan",
           "timestamp": 1798219690810
+        },
+        {
+          "id": "ph-x93-auto-2026-12-28-gpu",
+          "date": "2026-12-28",
+          "retailPrice": 1884.99,
+          "usedPrice": null,
+          "source": "eBay - newegg",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: Pny Argb Oc Geforce Rtx 5080 16gb Gddr7 Pci Express 5.0 X16 Atx",
+          "timestamp": 1798479374041
         }
       ]
     },
@@ -92,7 +112,7 @@
       "verification": "confirmed",
       "compatNote": "Realtek RTL8126 5GbE; Qualcomm FastConnect 7800 Wi-Fi 7 HBS.",
       "usedPrice": 177.0,
-      "retailPrice": 179.99,
+      "retailPrice": 169.99,
       "priceHistory": [
         {
           "id": "ph-x93-seed-mb",
@@ -113,6 +133,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: MSI MAG X870E TOMAHAWK WIFI Motherboard",
           "timestamp": 1798219690811
+        },
+        {
+          "id": "ph-x93-auto-2026-12-28-mb",
+          "date": "2026-12-28",
+          "retailPrice": 169.99,
+          "usedPrice": null,
+          "source": "Micro Center",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: MSI MAG B650 TOMAHAWK WIFI Gaming Motherboard b650tomahawkwifi",
+          "timestamp": 1798479374042
         }
       ]
     },
@@ -150,6 +180,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi (2x $499.99/kit): CORSAIR SHUGO 32GB DDR5 DRAM Up To 6000MT/s CL28 Memory Kit",
           "timestamp": 1798219690812
+        },
+        {
+          "id": "ph-x93-auto-2026-12-28-ram",
+          "date": "2026-12-28",
+          "retailPrice": 999.98,
+          "usedPrice": null,
+          "source": "Corsair.com",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi (2x $499.99/kit): Corsair Vengeance 32GB DDR5 Memory Kit",
+          "timestamp": 1798479374043
         }
       ]
     },
@@ -166,7 +206,7 @@
       "verification": "confirmed",
       "compatNote": "Primary Gen 5 NVMe drive (SSD2 & SSD3 slots available).",
       "usedPrice": 329.0,
-      "retailPrice": 419.0,
+      "retailPrice": 499.5,
       "priceHistory": [
         {
           "id": "ph-x93-seed-ssd1",
@@ -187,6 +227,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: Samsung PM9A1 SSD M.2",
           "timestamp": 1798219690813
+        },
+        {
+          "id": "ph-x93-auto-2026-12-28-ssd1",
+          "date": "2026-12-28",
+          "retailPrice": 499.5,
+          "usedPrice": null,
+          "source": "Newegg.com - 3C Expert",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: Samsung 990 PRO 2TB M.2 NVME PCIE 4.0 V-NAND Internal SSD MZ-V9P2T0B/AM",
+          "timestamp": 1798479374044
         }
       ]
     },
@@ -203,7 +253,7 @@
       "verification": "confirmed",
       "compatNote": "360mm AIO cooled by included radiator fans.",
       "usedPrice": 69.95,
-      "retailPrice": 99.0,
+      "retailPrice": 64.95,
       "priceHistory": [
         {
           "id": "ph-x93-seed-cooler",
@@ -224,6 +274,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: Corsair NAUTILUS RS ARGB CPU Liquid Cooler",
           "timestamp": 1798219690814
+        },
+        {
+          "id": "ph-x93-auto-2026-12-28-cooler",
+          "date": "2026-12-28",
+          "retailPrice": 64.95,
+          "usedPrice": null,
+          "source": "eBay - baily_store",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: CORSAIR NAUTILUS II RS ARGB Liquid CPU Cooler",
+          "timestamp": 1798479374045
         }
       ]
     },
@@ -240,7 +300,7 @@
       "verification": "confirmed",
       "compatNote": "Native 12V-2x6 cable for RTX 5080.",
       "usedPrice": null,
-      "retailPrice": 89.99,
+      "retailPrice": 109.99,
       "priceHistory": [
         {
           "id": "ph-x93-seed-psu",
@@ -261,6 +321,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: MSI MAG Power Supply maga",
           "timestamp": 1798219690815
+        },
+        {
+          "id": "ph-x93-auto-2026-12-28-psu",
+          "date": "2026-12-28",
+          "retailPrice": 109.99,
+          "usedPrice": null,
+          "source": "Newegg.com",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: MSI MPG 1000W Power Supply mpga1000gspcie5",
+          "timestamp": 1798479374046
         }
       ]
     },
@@ -298,6 +368,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: CORSAIR FRAME 4500X RS-R ARGB Panoramic Glass Mid-Tower PC Case",
           "timestamp": 1798219690816
+        },
+        {
+          "id": "ph-x93-auto-2026-12-28-case",
+          "date": "2026-12-28",
+          "retailPrice": 189.99,
+          "usedPrice": null,
+          "source": "Corsair.com",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: CORSAIR FRAME 4500X RS-R ARGB Panoramic Glass Mid-Tower PC Case",
+          "timestamp": 1798479374047
         }
       ]
     },
@@ -368,7 +448,7 @@
       "verification": "confirmed",
       "compatNote": "SKU corrected from MAG 321UPBX to MAG 321UPX.",
       "usedPrice": 599.99,
-      "retailPrice": 599.99,
+      "retailPrice": 699.99,
       "priceHistory": [
         {
           "id": "ph-x93-seed-monitor",
@@ -389,6 +469,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: Msi 32 inch UHD HDMI DP 165Hz 0.03ms Freesync Premium Pro Qd-oled Gaming Monitor",
           "timestamp": 1798219690819
+        },
+        {
+          "id": "ph-x93-auto-2026-12-28-monitor",
+          "date": "2026-12-28",
+          "retailPrice": 699.99,
+          "usedPrice": null,
+          "source": "Walmart - RAIDEALS INC.",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: MSI magoled321upx18 32\" Uhd 180Hz Flat Gaming Monitor",
+          "timestamp": 1798479374050
         }
       ]
     },
@@ -405,7 +495,7 @@
       "verification": "confirmed",
       "compatNote": "Matches Sheet2 Black wireless edition.",
       "usedPrice": 50.99,
-      "retailPrice": 39.97,
+      "retailPrice": 72.99,
       "priceHistory": [
         {
           "id": "ph-x93-seed-mouse",
@@ -426,6 +516,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: HyperX Pulsefire Fuse Wireless Gaming Mouse",
           "timestamp": 1798219690820
+        },
+        {
+          "id": "ph-x93-auto-2026-12-28-mouse",
+          "date": "2026-12-28",
+          "retailPrice": 72.99,
+          "usedPrice": null,
+          "source": "Newegg.com - PowerixDxz",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: Pulsefire Haste 2 Core Wireless Lightweight Gaming Mouse | 12K DPI | 59g Mouse W",
+          "timestamp": 1798479374051
         }
       ]
     },
@@ -442,7 +542,7 @@
       "verification": "confirmed",
       "compatNote": "Exact Best Buy product title confirmed.",
       "usedPrice": 28.95,
-      "retailPrice": 69.99,
+      "retailPrice": 49.99,
       "priceHistory": [
         {
           "id": "ph-x93-seed-keyboard",
@@ -463,6 +563,16 @@
           "condition": "New (auto-fetched)",
           "note": "Auto-fetched via SerpApi: Glorious GMMK Eternal 96% Mechanical Gaming Keyboard",
           "timestamp": 1798219690821
+        },
+        {
+          "id": "ph-x93-auto-2026-12-28-keyboard",
+          "date": "2026-12-28",
+          "retailPrice": 49.99,
+          "usedPrice": null,
+          "source": "Best Buy",
+          "condition": "New (auto-fetched)",
+          "note": "Auto-fetched via SerpApi: Glorious GMMK 2 Gaming Mechanical Keyboard Switches",
+          "timestamp": 1798479374052
         }
       ]
     }
